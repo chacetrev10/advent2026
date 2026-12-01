@@ -4,8 +4,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
 
-public class Main1 {
-  static void main(String[] args) throws FileNotFoundException {
+public class Java01 {
+  public static void main(String[] args) throws FileNotFoundException {
     File file = new File("src/main/java/io/advent/day1/ids.txt");
     Scanner scanner = new Scanner(file);
     LinkedHashMap<Integer, Integer> freqMap = new LinkedHashMap<>();
@@ -25,7 +25,7 @@ public class Main1 {
       sum *= pq.poll().key;
     }
 
-    IO.println(sum);
+    System.out.println(sum);
   }
 
   private record Frequency(int key, int seen){}
