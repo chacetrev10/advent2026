@@ -29,10 +29,10 @@ class Kot03 {
         var numSquares = 0
         for (i in 1..forest.lastIndex) {
             val allSquareCoords = mutableListOf<SquareCoords>()
-            val potentialSquaure = getStandardSquareCoords(coord, i)
-            if(potentialSquaure.isValid(forest)){
-                allSquareCoords.add(potentialSquaure)
-            }
+//            val potentialSquaure = getStandardSquareCoords(coord, i)
+//            if(potentialSquaure.isValid(forest)){
+//                allSquareCoords.add(potentialSquaure)
+//            }
 
             allSquareCoords.addAll(getDiaganolSquareCoords(coord, i, forest))
             allSquareCoords.forEach { it ->
@@ -44,6 +44,7 @@ class Kot03 {
 
     }
 
+    // use for part 1
     fun getStandardSquareCoords(coord: Pair<Int, Int>, squareSize: Int): SquareCoords {
         return SquareCoords(
             coord,
@@ -57,7 +58,6 @@ class Kot03 {
         val options = mutableListOf<SquareCoords>()
         for (i in 1..maxSize) {
             val x = maxSize - i
-            if(x != 0) {
                 val secondCoord = coord.first - i to coord.second + x
                 val dFirst = coord.first - secondCoord.first
                 val dSecond = coord.second - secondCoord.second
@@ -74,10 +74,8 @@ class Kot03 {
                 if (squareCoords.isValid(forest)) {
                     options.add(squareCoords)
                 }
-            }
 
         }
-
         return options
 
     }
@@ -93,7 +91,9 @@ fun main() {
     val kot03 = Kot03()
     for (i in 0..forest.lastIndex) {
         for (j in 0..forest[i].lastIndex) {
-            numSquares += kot03.findNumberSquares(forest, Pair(j, i))
+            if(forest[j][i] == '#') {
+                numSquares += kot03.findNumberSquares(forest, Pair(j, i))
+            }
         }
     }
     println(numSquares)
